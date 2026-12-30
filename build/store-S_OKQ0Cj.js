@@ -1,0 +1,1 @@
+import{S as e}from"./preload-helper-C0dKHbxq.js";var t=e();function n(e){let n=e,r=new Set,i={get:()=>e,set:t=>{e=t,r.forEach(e=>e())},subscribe:e=>(r.add(e),()=>r.delete(e)),use:()=>t.useSyncExternalStore(i.subscribe,i.get,()=>n)};return i}export{n as t};

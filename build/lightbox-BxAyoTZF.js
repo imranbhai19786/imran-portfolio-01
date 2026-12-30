@@ -1,0 +1,1 @@
+import{t}from"./store-S_OKQ0Cj.js";var e=t(null),n={open(){},close(){}},r=null;function i(t){r=document.activeElement,document.body.style.overflow=`hidden`,n.open(),e.set(t)}function a(){e.get()&&(document.body.style.overflow=``,e.set(null),n.close(),r?.focus?.({preventScroll:!0}))}export{e as n,i as r,a as t};
