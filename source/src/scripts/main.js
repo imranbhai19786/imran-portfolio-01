@@ -4,6 +4,7 @@ import { A, small, NET, PROJECTS, SCHOOL_PROTOS, FLYERS, TOOLS, SERVICES, REVIEW
 import { wireTilt, wireReveal } from "./ui.js";
 import { initMotion } from "./motion.js";
 import { openLightbox } from "../lib/lightbox.js";
+import { strong } from "../lib/gpu.js";
 
 initMotion();
 
@@ -13,12 +14,14 @@ initMotion();
 const isMobile = matchMedia("(max-width: 900px)").matches;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canvas = document.getElementById("scene");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.5 : 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+const renderer = strong ? new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }) : null; // no graphics card: the page runs without the 3D
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.5 : 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+}
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x100b20);
@@ -31,7 +34,7 @@ scene.add(new THREE.AmbientLight(0xe9dcff, 0.3));
 const amberLight = new THREE.PointLight(0xd8b4fe, 60, 40);
 const indigoLight = new THREE.PointLight(0x8b5cf6, 60, 40);
 scene.add(amberLight, indigoLight);
-const fx = createFX({ renderer, scene, camera, isMobile, reduced, lights: [amberLight, indigoLight] });
+const fx = renderer ? createFX({ renderer, scene, camera, isMobile, reduced, lights: [amberLight, indigoLight] }) : { render() {}, resize() {}, wireShadows() {}, prepare: () => new Promise(() => {}) };
 
 /* ---------------------------------------------------------------
    LOADING
@@ -50,10 +53,11 @@ const finishLoading = () => {
 };
 setTimeout(finishLoading, 2500); // safety net: it normally leaves at the end of this file, and pictures fill in behind the open page
 const texLoader = new THREE.TextureLoader(manager);
-const maxAniso = renderer.capabilities.getMaxAnisotropy();
+const maxAniso = renderer?.capabilities.getMaxAnisotropy() ?? 1;
 
 /** Load a texture and crop it like CSS object-fit: cover (top-aligned) for a card of the given aspect. */
 function coverTexture(url, aspect, onImage, focus = 0) { // focus: 0 shows the top of a tall picture, 1 the bottom
+  if (!strong) return new THREE.Texture();
   return texLoader.load(url, (t) => {
     const ia = t.image.width / t.image.height;
     if (onImage) { onImage(t, ia); return; } // caller sizes the card to the image instead of cropping
@@ -707,6 +711,7 @@ function tick() {
 }
 camPos.copy(v(STATIONS[0].pos));
 fx.wireShadows();
+if (!strong) clickables.length = 0; // nothing to click on when nothing is drawn
 window.__fx = fx;
 tick(); // the page itself runs from the first moment
 requestAnimationFrame(() => setTimeout(finishLoading, 120));

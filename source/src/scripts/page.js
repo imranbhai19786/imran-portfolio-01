@@ -7,6 +7,7 @@ import { SIZES } from "../data/sizes.js";
 import { wireTilt, wireReveal } from "./ui.js";
 import { initMotion } from "./motion.js";
 import { openLightbox } from "../lib/lightbox.js";
+import { strong } from "../lib/gpu.js";
 import { userReviews } from "../lib/reviews.js";
 
 const PAGE = document.body.dataset.page;
@@ -19,11 +20,13 @@ const isMobile = matchMedia("(max-width: 900px)").matches;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const speed = reduced ? 0.2 : 1;
 const canvas = document.getElementById("scene");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.5 : 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const renderer = strong ? new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }) : null; // no graphics card: the page runs without the 3D
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.5 : 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+}
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x100b20);
@@ -34,10 +37,10 @@ scene.add(new THREE.AmbientLight(0xe9dcff, 0.3));
 const amberLight = new THREE.PointLight(0xd8b4fe, 70, 45);
 const indigoLight = new THREE.PointLight(0x8b5cf6, 70, 45);
 scene.add(amberLight, indigoLight);
-const fx = createFX({ renderer, scene, camera, isMobile, reduced, lights: [amberLight, indigoLight] });
+const fx = renderer ? createFX({ renderer, scene, camera, isMobile, reduced, lights: [amberLight, indigoLight] }) : { render() {}, resize() {}, wireShadows() {}, prepare: () => new Promise(() => {}) };
 
 const texLoader = new THREE.TextureLoader();
-const maxAniso = renderer.capabilities.getMaxAnisotropy();
+const maxAniso = renderer?.capabilities.getMaxAnisotropy() ?? 1;
 const clickables = [];
 
 // starfield
@@ -67,6 +70,7 @@ function roundedRectGeo(w, h, r) {
   return g;
 }
 function coverTexture(url, aspect, focus = 0) { // focus: 0 shows the top of a tall picture, 1 the bottom
+  if (!strong) return new THREE.Texture();
   const t = texLoader.load(url, () => {
     const ia = t.image.width / t.image.height;
     if (ia < aspect) { t.repeat.set(1, ia / aspect); t.offset.set(0, (1 - t.repeat.y) * (1 - focus)); }
@@ -532,6 +536,7 @@ addEventListener("resize", () => {
 });
 requestAnimationFrame(() => document.body.classList.add("is-ready"));
 fx.wireShadows();
+if (!strong) clickables.length = 0; // nothing to click on when nothing is drawn
 window.__fx = fx;
 tick(); // the page itself runs from the first moment
 fx.prepare().then(() => { sceneReady = true; });
