@@ -74,8 +74,8 @@ export default function Contact() {
         </form>
       </div>
       <footer className="foot">
-          <span>© 2026 Imran • 3D Studio Edition</span>
-          <a href="https://imranbhai19786.github.io/imran-portfolio-02/">View Portfolio 02 →</a>
+          <span>© 2026 Imran • imranportfolio01</span>
+          <a href="https://imranbhai19786.github.io/imran-portfolio-02/">Imran Portfolio 02 →</a>
         </footer>
     </section>
   );
