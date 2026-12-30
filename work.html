@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work | Imran Portfolio 01</title>
+  <meta name="description" content="All projects by Imran — UI/UX, web design, branding, development and graphic campaigns." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,500;1,600;1,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=28" />
+  <link rel="stylesheet" href="pages.css?v=5" />
+  <script type="importmap">
+    { "imports": {
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs", "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+  <link rel="stylesheet" href="glass.css?v=4" />
+  <meta name="theme-color" content="#100B20" />
+  <link rel="canonical" href="https://imranbhai19786.github.io/imran-portfolio-01/work.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Imran Portfolio 01" />
+  <meta property="og:title" content="Work | Imran Portfolio 01" />
+  <meta property="og:description" content="All projects by Imran — UI/UX, web design, branding, development and graphic campaigns." />
+  <meta property="og:url" content="https://imranbhai19786.github.io/imran-portfolio-01/work.html" />
+  <meta property="og:image" content="https://imranbhai19786.github.io/imran-portfolio-01/preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body class="page page--work" data-page="work">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-veil" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="index.html" class="brand"><strong class="brand__name">IMRAN</strong></a>
+    <div class="nav__actions">
+      <a href="tel:+916397435909" class="nav__icon nav__call" aria-label="Call Imran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+      <a href="contact.html" class="nav__cta">Let&rsquo;s Talk <span aria-hidden="true">&rarr;</span></a>
+      <button type="button" class="nav__icon nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__inner">
+      <nav class="menu__nav" aria-label="Pages">
+      <p class="mono menu__label">Menu</p>
+      <ol class="menu__links">
+        <li style="--i:0"><a href="index.html"><em>01</em>Home</a></li>
+        <li style="--i:1"><a href="about.html"><em>02</em>About</a></li>
+        <li style="--i:2"><a href="services.html"><em>03</em>Services</a></li>
+        <li style="--i:3"><a href="work.html" class="is-active" aria-current="page"><em>04</em>Work</a></li>
+        <li style="--i:4"><a href="reviews.html"><em>05</em>Reviews</a></li>
+        <li style="--i:5"><a href="contact.html"><em>06</em>Contact</a></li>
+      </ol>
+      </nav>
+      <div class="menu__side">
+        <p class="mono menu__label">Get in touch</p>
+        <a href="mailto:imran.codewithdesign@gmail.com">imran.codewithdesign@gmail.com</a>
+        <a href="https://wa.me/916397435909" target="_blank" rel="noopener">+91 639-743-5909</a>
+        <span>DLF Phase 3, Gurugram, India</span>
+        <a href="assets/Imran-Resume.pdf?v=2" target="_blank" rel="noopener" class="btn btn--glass">Resume &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="pg-hero pg-hero--work">
+      <div class="pg-hero__copy">
+        <p class="kicker"><span class="dot"></span> My work</p>
+        <h1 class="title pg-title">A curated mix of UI/UX, graphic, web and <em>frontend work.</em></h1>
+        <p class="lede">Every project lives on the 3D wall around you. Pick a category, scroll to turn the room, click any frame to open it.</p>
+      </div>
+    </section>
+
+    <section class="work-room" id="room">
+      <div class="work-room__bar glass">
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="is-on" data-filter="All">All projects</button>
+          <button data-filter="UI Design">UI Design</button>
+          <button data-filter="Web Design">Web Design</button>
+          <button data-filter="Branding">Branding</button>
+          <button data-filter="Development">Development</button>
+          <button data-filter="Graphic Projects">Graphic Projects</button>
+        </div>
+        <span class="mono mono--muted" id="workCount"></span>
+      </div>
+      <div class="work-room__now glass" id="workNow"><span class="mono" id="workNowRole">Hover a frame</span><strong id="workNowTitle">Click to open the case</strong></div>
+    </section>
+
+    <section class="pg-sec">
+      <div class="pg-head reveal">
+        <p class="kicker">Project list</p>
+        <h2 class="title">Every project, <em>at a glance.</em></h2>
+      </div>
+      <div class="worklist" id="workList"></div>
+    </section>
+
+    <section class="pg-sec pg-sec--cta">
+      <div class="cta glass reveal">
+        <div>
+          <p class="mono">Have a project in mind?</p>
+          <h2 class="title">Let&rsquo;s create something <em>great for your brand.</em></h2>
+          <p class="cta__perks"><span>Quick response</span><span>Flexible pricing</span><span>100% satisfaction</span></p>
+        </div>
+        <div class="row"><a href="contact.html" class="btn btn--solid">Let&rsquo;s talk &rarr;</a><a href="https://wa.me/916397435909" target="_blank" rel="noopener" class="btn btn--glass">WhatsApp</a></div>
+      </div>
+      <footer class="foot">
+        <span>&copy; 2026 Imran &bull; 3D Studio Edition</span>
+        <span class="foot__links"><a href="index.html">Home</a> <a href="about.html">About</a> <a href="services.html">Services</a> <a href="work.html">Work</a> <a href="reviews.html">Reviews</a> <a href="contact.html">Contact</a></span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox__bg" data-close></div>
+    <div class="lightbox__dialog">
+      <button class="lightbox__x" data-close aria-label="Close">&times;</button>
+      <div class="lightbox__media"><img id="lbImg" alt="" /></div>
+      <div class="lightbox__info">
+        <p class="mono" id="lbRole"></p>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+        <p class="lightbox__tools"><span>Tools &amp; craft</span><strong id="lbTools"></strong></p>
+        <a id="lbLive" class="btn btn--solid btn--full" target="_blank" rel="noopener" hidden>View project &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hover-tag" id="hoverTag"></div>
+  <script type="module" src="page.js?v=24"></script>
+  <script type="module" src="glass.js?v=2"></script>
+</body>
+</html>

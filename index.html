@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imran Portfolio 01 | 3D Studio Portfolio of a UI/UX, Web &amp; Graphic Designer</title>
+  <meta name="description" content="Imran Portfolio 01: work of Imran, a UI/UX, web and graphic designer in Gurugram, India. App screens, websites, branding, posters and social media designs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,500;1,600;1,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=28" />
+  <script type="importmap">
+    { "imports": {
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs", "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+  <link rel="stylesheet" href="glass.css?v=4" />
+  <link rel="stylesheet" href="home.css?v=4" />
+  <link rel="preload" as="image" href="assets/portrait/imran-hero.webp" />
+  <meta name="theme-color" content="#100B20" />
+  <link rel="canonical" href="https://imranbhai19786.github.io/imran-portfolio-01/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Imran Portfolio 01" />
+  <meta property="og:title" content="Imran Portfolio 01 | 3D Studio Portfolio of a UI/UX, Web &amp; Graphic Designer" />
+  <meta property="og:description" content="Imran Portfolio 01: work of Imran, a UI/UX, web and graphic designer in Gurugram, India. App screens, websites, branding, posters and social media designs." />
+  <meta property="og:url" content="https://imranbhai19786.github.io/imran-portfolio-01/" />
+  <meta property="og:image" content="https://imranbhai19786.github.io/imran-portfolio-01/preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Imran Portfolio 01", "alternateName": ["Imran Portfolio", "इमरान पोर्टफोलियो 01"], "url": "https://imranbhai19786.github.io/imran-portfolio-01/"}, {"@type": "Person", "name": "Imran", "jobTitle": "UI/UX, Web & Graphic Designer", "url": "https://imranbhai19786.github.io/imran-portfolio-01/", "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN"}, "knowsAbout": ["UI/UX design", "Web design", "Graphic design", "Branding", "Video editing", "Frontend development"]}]}</script>
+</head>
+<body class="home">
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader__mark" aria-label="IMRAN"><span style="--l:0">I</span><span style="--l:1">M</span><span style="--l:2">R</span><span style="--l:3">A</span><span style="--l:4">N</span></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <span class="loader__pct" id="loaderPct">0%</span>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#hero" class="brand"><strong class="brand__name">IMRAN</strong></a>
+    <div class="nav__actions">
+      <a href="tel:+916397435909" class="nav__icon nav__call" aria-label="Call Imran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+      <a href="contact.html" class="nav__cta">Let&rsquo;s Talk <span aria-hidden="true">&rarr;</span></a>
+      <button type="button" class="nav__icon nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__inner">
+      <nav class="menu__nav" aria-label="Pages">
+      <p class="mono menu__label">Menu</p>
+      <ol class="menu__links">
+        <li style="--i:0"><a href="index.html" class="is-active" aria-current="page"><em>01</em>Home</a></li>
+        <li style="--i:1"><a href="about.html"><em>02</em>About</a></li>
+        <li style="--i:2"><a href="services.html"><em>03</em>Services</a></li>
+        <li style="--i:3"><a href="work.html"><em>04</em>Work</a></li>
+        <li style="--i:4"><a href="reviews.html"><em>05</em>Reviews</a></li>
+        <li style="--i:5"><a href="contact.html"><em>06</em>Contact</a></li>
+      </ol>
+      </nav>
+      <div class="menu__side">
+        <p class="mono menu__label">Get in touch</p>
+        <a href="mailto:imran.codewithdesign@gmail.com">imran.codewithdesign@gmail.com</a>
+        <a href="https://wa.me/916397435909" target="_blank" rel="noopener">+91 639-743-5909</a>
+        <span>DLF Phase 3, Gurugram, India</span>
+        <a href="assets/Imran-Resume.pdf?v=2" target="_blank" rel="noopener" class="btn btn--glass">Resume &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section progress rail -->
+  <aside class="rail" aria-hidden="true">
+    <span data-rail="0">01</span><span data-rail="1">02</span><span data-rail="2">03</span><span data-rail="3">04</span><span data-rail="4">05</span><span data-rail="5">06</span><span data-rail="6">07</span><span data-rail="7">08</span>
+    <i class="rail__fill" id="railFill"></i>
+  </aside>
+
+  <main id="main">
+    <!-- 01 HERO: poster. Giant type behind the portrait, "Limits." in a design frame the visitor can resize -->
+    <section class="panel poster" id="hero" data-scene="0">
+      <h1 class="poster__title" aria-label="Design without limits.">
+        <span class="poster__big" aria-hidden="true">Design</span>
+        <span class="poster__line"><span aria-hidden="true">without</span>
+          <span class="frame" id="frame"><em aria-hidden="true">Limits.</em>
+            <i class="frame__h"></i><i class="frame__h"></i><i class="frame__h"></i>
+            <button type="button" class="frame__grip" id="frameGrip" aria-label="Resize the word Limits. Use arrow keys, or drag."></button>
+            <span class="frame__size" id="frameSize" aria-hidden="true"></span>
+            <span class="frame__cursor" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 2l6 16 2.4-6.8L17 9z"/></svg><b>Drag me</b></span>
+          </span>
+        </span>
+      </h1>
+      <div class="poster__me" role="img" aria-label="Portrait of Imran"></div>
+      <div class="poster__foot">
+        <p class="lede">I&rsquo;m <strong>Imran</strong>, a UI/UX, web and graphic designer in Gurugram. I make mobile apps, websites, brand books and print campaigns with Figma, code and AI.</p>
+        <div class="row">
+          <a href="#projects" class="btn btn--solid">See my projects &darr;</a>
+          <a href="contact.html" class="btn btn--glass">Contact me &rarr;</a>
+        </div>
+      </div>
+      <div class="tape" aria-hidden="true"><div class="tape__run"><p><span>UI/UX design</span><span>Brand books</span><span>Websites</span><span>Festival flyers</span><span>Video editing</span><span>React builds</span><span>Print campaigns</span><span>AI design</span></p><p><span>UI/UX design</span><span>Brand books</span><span>Websites</span><span>Festival flyers</span><span>Video editing</span><span>React builds</span><span>Print campaigns</span><span>AI design</span></p></div></div>
+    </section>
+
+    <!-- 02 ABOUT (3D creative-DNA helix behind) -->
+    <section class="panel about" id="about" data-scene="1">
+      <div class="intro">
+        <div class="badge" id="badge">
+          <i class="badge__strap"></i><i class="badge__clip"></i>
+          <div class="badge__card">
+            <div class="badge__photo"><img src="https://imranportfolio01.netlify.app/assets/hero-portrait-Bhl4XKYU.jpg" alt="Portrait of Imran" loading="lazy" draggable="false" onerror="this.onerror=null;this.src='assets/portrait/imran-hero.webp'" /></div>
+            <strong>Imran</strong>
+            <span>UI/UX, web &amp; graphic designer</span>
+            <span class="badge__open"><i class="dot"></i>Open to work</span>
+          </div>
+        </div>
+        <div class="intro__text">
+          <h2 class="intro__say" id="say">Creative design, built with code and AI.</h2>
+          <p class="intro__more">From conversion-focused mobile apps like <strong>Lyfcare</strong> and multi-theme school web platforms to complete <strong>brand books</strong>, print-ready campaigns and front-end React builds, I pair visual polish with dependable engineering.</p>
+          <div class="metrics">
+            <div><strong>40+</strong><span>Campaign flyers</span></div>
+            <div><strong>17</strong><span>Web &amp; UI projects</span></div>
+            <div><strong>11</strong><span>Figma prototypes</span></div>
+            <div><strong>2+</strong><span>Years of experience</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>How I work</dt><dd>Explore ideas with Google Stitch, craft in Figma, Framer and InDesign, then build in React and Tailwind.</dd></div>
+            <div><dt>Strengths</dt><dd>Creativity, problem solving, teamwork, fast learning</dd></div>
+            <div><dt>Interests</dt><dd>Web design, photography, video editing, exploring new tech</dd></div>
+            <div><dt>Languages</dt><dd>Hindi, English, Urdu</dd></div>
+          </dl>
+          <div class="row"><a href="about.html" class="btn btn--solid">More about me &rarr;</a><a href="assets/Imran-Resume.pdf?v=2" target="_blank" rel="noopener" class="btn btn--glass">Download resume &nearr;</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 SERVICES (3D service crystals) -->
+    <section class="panel services" id="services" data-scene="2">
+      <div class="services__wrap">
+        <div class="services__head">
+          <p class="kicker">What I do</p>
+          <h2 class="title">Creative services that build a <em>strong digital presence.</em></h2>
+          <p class="lede small">From UI/UX and graphic design to web design, video editing and frontend builds, every service helps an idea look professional and work better online.</p>
+          <div class="row"><a href="services.html" class="btn btn--glass">All services &rarr;</a><a href="contact.html" class="btn btn--solid">Let&rsquo;s work together</a></div>
+        </div>
+        <div class="services__grid" data-services></div>
+        <div class="process glass">
+          <p class="mono mono--muted">My process &mdash; from idea to final result</p>
+          <ol class="process__steps" data-process></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 PROJECTS (3D ring) -->
+    <section class="panel projects" id="projects" data-scene="3">
+      <div class="side-copy">
+        <p class="kicker">3D project ring</p>
+        <h2 class="title">We create.<br/>We develop.<br/><em>We transform.</em></h2>
+        <p class="lede small">17 projects on the main ring, 11 school website prototypes on the purple ring below. Scroll to spin, hover to lift a frame, click to open the case.</p>
+        <div class="project-now glass" id="projectNow">
+          <span class="mono" id="projectNowRole">UI Design &bull; 84-Screen Mobile App</span>
+          <strong id="projectNowTitle">VoxCall AI &ndash; Mobile App UI</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 FLYERS (3D tunnel) -->
+    <section class="panel flyers" id="flyers" data-scene="4">
+      <div class="center-copy">
+        <p class="kicker">Graphic &amp; print campaigns</p>
+        <h2 class="title">Flyers &amp; <em>social posts</em></h2>
+        <p class="lede small">A tunnel of 42+ campaign creatives &mdash; festivals, awareness days, schools and commercial ads. Drag your mouse to steer, click any flyer for full resolution.</p>
+      </div>
+    </section>
+
+    <!-- 06 SKILLS (3D orbit) -->
+    <section class="panel skills" id="skills" data-scene="5">
+      <div class="skills__grid">
+        <div>
+          <p class="kicker">One designer &bull; many crafts</p>
+          <h2 class="title">Tools that power the <em>output.</em></h2>
+          <div class="meters skillgrid" data-skills></div>
+          <div class="kittabs" data-kittabs></div>
+        </div>
+        <div class="stack-cards">
+          <article class="glass tilt">
+            <p class="mono">Experience</p>
+            <h3>Franciscan Solutions Pvt. Ltd.</h3>
+            <span class="pill pill--live">Feb 2026 &ndash; Present</span>
+            <p>UI/UX &amp; Graphic Designer &mdash; digital and print marketing creatives, school web projects.</p>
+          </article>
+          <article class="glass tilt">
+            <p class="mono">Experience</p>
+            <h3>Webrife Infotech System</h3>
+            <span class="pill">1.2 years</span>
+            <p>Web &amp; Graphic Designer &mdash; responsive web apps, visual design and motion video editing.</p>
+          </article>
+          <article class="glass tilt">
+            <p class="mono">Education</p>
+            <h3>BCA &mdash; IGNOU <small>(pursuing)</small></h3>
+            <p>GFSD New Media Animation 2023&ndash;25 &bull; Intermediate 2025 &bull; High School 2023</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 REVIEWS (3D quote bubbles + stars) -->
+    <section class="panel reviews" id="reviews" data-scene="6">
+      <div class="reviews__wrap">
+        <div class="reviews__head">
+          <p class="kicker">Reviews</p>
+          <h2 class="title">Feedback that reflects the <em>quality of the work.</em></h2>
+          <div class="stats">
+            <div><strong>4.7</strong><span>Average rating</span></div>
+            <div><strong>50+</strong><span>Projects completed</span></div>
+            <div><strong>100%</strong><span>Positive feedback</span></div>
+          </div>
+          <a href="reviews.html" class="btn btn--glass">Read &amp; give a review &rarr;</a>
+        </div>
+        <div class="reviews__grid" data-reviews></div>
+      </div>
+    </section>
+
+    <!-- 08 CONTACT -->
+    <section class="panel contact" id="contact" data-scene="7">
+      <div class="cta glass">
+        <div>
+          <p class="mono">Have a project in mind?</p>
+          <h2 class="title">Let&rsquo;s create something <em>great for your brand.</em></h2>
+        </div>
+        <div class="row"><a href="contact.html" class="btn btn--solid">Let&rsquo;s talk &rarr;</a><a href="https://wa.me/916397435909" target="_blank" rel="noopener" class="btn btn--glass">WhatsApp</a></div>
+      </div>
+      <div class="contact__card glass">
+        <div>
+          <p class="kicker">Start a conversation</p>
+          <h2 class="title">Ready for what&rsquo;s <em>next?</em></h2>
+          <p class="lede small">Open to full-time UI/UX &amp; Web Designer roles, freelance product sprints and brand identity projects.</p>
+          <ul class="contact__lines">
+            <li><span>Email</span><a href="mailto:imran.codewithdesign@gmail.com">imran.codewithdesign@gmail.com</a></li>
+            <li><span>Phone / WhatsApp</span><a href="https://wa.me/916397435909" target="_blank" rel="noopener">+91 639-743-5909</a></li>
+            <li><span>Location</span><p>DLF Phase 3, Gurugram</p></li>
+          </ul>
+        </div>
+        <form id="contactForm" class="form">
+          <label>Your name<input name="name" required placeholder="e.g. Aarav Sharma" /></label>
+          <label>Email<input name="email" type="email" required placeholder="you@company.com" /></label>
+          <label>Project scope
+            <select name="scope">
+              <option>UI/UX &amp; Product Design</option>
+              <option>Website / React Web App</option>
+              <option>Graphic &amp; Print Campaign</option>
+              <option>Brand Book &amp; Visual Identity</option>
+              <option>AI-Driven Design Sprint</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="3" required placeholder="Timeline, goals or role..."></textarea></label>
+          <button class="btn btn--solid btn--full" type="submit">Send inquiry via email &nearr;</button>
+        </form>
+      </div>
+      <footer class="foot">
+        <span>&copy; 2026 Imran &bull; 3D Studio Edition</span>
+        <a href="https://imranbhai19786.github.io/imran-portfolio-02/">View Portfolio 02 &rarr;</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Hover label that follows the cursor over 3D objects -->
+  <div class="hover-tag" id="hoverTag"></div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox__bg" data-close></div>
+    <div class="lightbox__dialog">
+      <button class="lightbox__x" data-close aria-label="Close">&times;</button>
+      <div class="lightbox__media"><img id="lbImg" alt="" /></div>
+      <div class="lightbox__info">
+        <p class="mono" id="lbRole"></p>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+        <p class="lightbox__tools"><span>Tools &amp; craft</span><strong id="lbTools"></strong></p>
+        <a id="lbLive" class="btn btn--solid btn--full" target="_blank" rel="noopener" hidden>View project &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js?v=41"></script>
+  <script type="module" src="home.js?v=3"></script>
+  <script type="module" src="glass.js?v=2"></script>
+</body>
+</html>
