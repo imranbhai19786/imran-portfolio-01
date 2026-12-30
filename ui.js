@@ -1,6 +1,6 @@
 /* Shared HTML blocks, filled from data.js so every page shows the same content */
 import { initMotion } from "./motion.js?v=2";
-import { SERVICES, PROCESS, REVIEWS, EXPERIENCE, EDUCATION, SKILLS, SKILL_GROUPS, STRENGTHS, INTERESTS } from "./data.js?v=7";
+import { SERVICES, PROCESS, REVIEWS, EXPERIENCE, EDUCATION, SKILLS, SKILL_GROUPS, STRENGTHS, INTERESTS } from "./data.js?v=8";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const fill = (sel, html) => document.querySelectorAll(sel).forEach((el) => (el.innerHTML = html));

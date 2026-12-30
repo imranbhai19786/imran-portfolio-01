@@ -1,5 +1,7 @@
 /* Shared content for every 3D page — reuses the V2 assets one folder up */
 export const A = "assets/";
+/** Light copy of a project picture, for cards and 3D frames. The popup still opens the original. */
+export const small = (it) => A + "thumbs/" + it.thumb.replace(/\.\w+$/, "").replaceAll("/", "-") + ".webp";
 export const NET = "https://imranportfolio01.netlify.app/"; // full-size images for the popup (an <img> needs no CORS)
 export const PROJECTS = [
   { title: "VoxCall AI – Mobile App UI", role: "UI Design • 84-Screen Mobile App", tools: "Figma, Light & Dark Themes, Prototyping", img: NET + "assets/voxcall-ai-mobile-ui-B1XRxcuQ.png", thumb: "netlify/voxcall-ai.jpg", live: NET + "projects/voxcall-ai/index.html", desc: "A complete mobile app design for real-time AI translated calls (Hindi ↔ English): 84 screens from onboarding to calling, subscriptions and settings, in light and dark themes." },

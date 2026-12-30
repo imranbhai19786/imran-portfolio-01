@@ -1,10 +1,10 @@
 /* 3D engine for the inner pages (about, services, work, reviews, contact).
    One shared stage — renderer, stars, lights, scroll + mouse camera — and one scene builder per page. */
 import * as THREE from "three";
-import { createFX } from "./fx.js?v=5";
-import { A, NET, PROJECTS, SCHOOL_PROTOS, FLYERS, SERVICES, REVIEWS, EXPERIENCE, EDUCATION, CONTACT, categoryOf } from "./data.js?v=7";
+import { createFX } from "./fx.js?v=6";
+import { A, small, NET, PROJECTS, SCHOOL_PROTOS, FLYERS, SERVICES, REVIEWS, EXPERIENCE, EDUCATION, CONTACT, categoryOf } from "./data.js?v=8";
 import { SIZES } from "./sizes.js?v=1";
-import { renderAll, wireTilt, wireReveal, wireMailForms, userReviews, addUserReview, renderUserReviews } from "./ui.js?v=11";
+import { renderAll, wireTilt, wireReveal, wireMailForms, userReviews, addUserReview, renderUserReviews } from "./ui.js?v=12";
 
 const PAGE = document.body.dataset.page;
 renderAll();
@@ -79,7 +79,7 @@ function makeCard(item, w, h, border = 0xd8b4fe) {
   const group = new THREE.Group();
   const frame = new THREE.Mesh(roundedRectGeo(w + 0.1, h + 0.1, 0.16), new THREE.MeshBasicMaterial({ color: border, transparent: true, opacity: 0.3, side: THREE.DoubleSide }));
   frame.position.z = -0.01;
-  const mat = new THREE.MeshBasicMaterial({ map: coverTexture(A + item.thumb, w / h), toneMapped: false, transparent: true });
+  const mat = new THREE.MeshBasicMaterial({ map: coverTexture(small(item), w / h), toneMapped: false, transparent: true });
   const img = new THREE.Mesh(roundedRectGeo(w, h, 0.12), mat);
   const back = new THREE.Mesh(img.geometry, mat);
   back.rotation.y = Math.PI; back.position.z = -0.02;
@@ -336,7 +336,7 @@ builders.work = () => {
   // HTML list of every project (works without WebGL too)
   document.getElementById("workList").innerHTML = items.map((it, i) => `
     <button class="wl glass" data-i="${i}">
-      <img src="${A + it.thumb}" alt="" loading="lazy" style="aspect-ratio:${ratioOf(it).toFixed(4)}" />
+      <img src="${small(it)}" alt="" loading="lazy" style="aspect-ratio:${ratioOf(it).toFixed(4)}" />
       <span class="mono">${it.cat}</span><strong>${it.title}</strong>
     </button>`).join("");
   document.getElementById("workList").addEventListener("click", (e) => {
@@ -530,6 +530,7 @@ wireMailForms(CONTACT.email);
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), tP = new THREE.Vector3(), tL = new THREE.Vector3();
 { const c = stage.camera(0); camPos.set(...c.pos); camLook.set(...c.look); }
 let hovered = null;
+let sceneReady = false; // true once the 3D shaders are built
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime, k = 1 - Math.exp(-dt * 6);
   scrollP = readP();
@@ -553,7 +554,7 @@ function tick() {
   }
   stage.update(t, scrollEase, k, hit);
   const f = stage.floor ? stage.floor() : { y: PAGE === "about" ? camPos.y - 4.4 : -3.4, focus: camLook };
-  fx.render(t, { floorY: f.y, focus: f.focus });
+  if (sceneReady) fx.render(t, { floorY: f.y, focus: f.focus });
   requestAnimationFrame(tick);
 }
 addEventListener("resize", () => {
@@ -564,4 +565,5 @@ addEventListener("resize", () => {
 requestAnimationFrame(() => document.body.classList.add("is-ready"));
 fx.wireShadows();
 window.__fx = fx;
-tick();
+tick(); // the page itself runs from the first moment
+fx.prepare().then(() => { sceneReady = true; });

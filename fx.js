@@ -257,6 +257,18 @@ export function createFX({ renderer, scene, camera, isMobile, reduced, lights })
   let last = performance.now(), power = 1;
   return {
     wireShadows, resize,
+    /** Builds the shaders without blocking the page, then shows the canvas. Call render() only after this is done. */
+    async prepare() {
+      const jobs = [];
+      const job = (rt, what, cam) => { renderer.setRenderTarget(rt); jobs.push(renderer.compileAsync(what, cam)); };
+      camera.updateMatrixWorld();
+      job(main, scene, camera);
+      quad.material = fogMat; job(fogRT, quad, quadCam);
+      quad.material = gradeMat; job(null, quad, quadCam);
+      await Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 9000))]).catch(() => {});
+      last = performance.now();
+      requestAnimationFrame(() => requestAnimationFrame(() => renderer.domElement.classList.add("is-on")));
+    },
     get level() { return level; }, set level(v) { level = v; sun.castShadow = v < 3; resize(); },
     /** floorY: height of the stage floor; focus: what the camera looks at; strength 0-1 fades the floor out. */
     render(t, { floorY, focus, strength = 1 }) {

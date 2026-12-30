@@ -1,7 +1,7 @@
 import * as THREE from "three";
-import { createFX } from "./fx.js?v=5";
-import { A, NET, PROJECTS, SCHOOL_PROTOS, FLYERS, TOOLS, SERVICES, REVIEWS } from "./data.js?v=7";
-import { renderAll, wireTilt, wireReveal } from "./ui.js?v=11";
+import { createFX } from "./fx.js?v=6";
+import { A, small, NET, PROJECTS, SCHOOL_PROTOS, FLYERS, TOOLS, SERVICES, REVIEWS } from "./data.js?v=8";
+import { renderAll, wireTilt, wireReveal } from "./ui.js?v=12";
 
 renderAll(); // fill the services / process / reviews / skills blocks before anything measures the page
 
@@ -41,9 +41,12 @@ manager.onProgress = (_u, done, total) => {
   document.getElementById("loaderBar").style.width = p + "%";
   document.getElementById("loaderPct").textContent = p + "%";
 };
-const finishLoading = () => loaderEl.classList.add("is-done");
-manager.onLoad = finishLoading;
-setTimeout(finishLoading, 9000); // never trap the visitor behind a slow image
+const finishLoading = () => {
+  if (loaderEl.classList.contains("is-done")) return;
+  document.getElementById("loaderBar").style.width = document.getElementById("loaderPct").textContent = "100%";
+  loaderEl.classList.add("is-done");
+};
+setTimeout(finishLoading, 2500); // safety net: it normally leaves at the end of this file, and pictures fill in behind the open page
 const texLoader = new THREE.TextureLoader(manager);
 const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
@@ -88,7 +91,7 @@ function makeCard(item, w, h, { border = 0xd8b4fe, borderOpacity = 0.28, natural
     img.geometry.dispose(); img.geometry = roundedRectGeo(nw, nh, 0.12); back.geometry = img.geometry;
     t.needsUpdate = true;
   } : undefined;
-  const tex = coverTexture(A + item.thumb, w / h, onImage);
+  const tex = coverTexture(small(item), w / h, onImage);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = maxAniso;
   const img = new THREE.Mesh(roundedRectGeo(w, h, 0.16), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
@@ -169,7 +172,7 @@ const glass = new THREE.Group();
     g.computeVertexNormals();
     let tex = texCache[item.thumb];
     if (!tex) {
-      tex = texCache[item.thumb] = coverTexture(A + item.thumb, 1);
+      tex = texCache[item.thumb] = coverTexture(small(item), 1);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = maxAniso;
     }
@@ -609,6 +612,7 @@ document.getElementById("contactForm").addEventListener("submit", (e) => {
 ---------------------------------------------------------------- */
 const clock = new THREE.Clock();
 let lastActive = -1, lastProject = -1;
+let sceneReady = false; // true once the 3D shaders are built
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.1);
   const t = clock.elapsedTime;
@@ -712,13 +716,15 @@ function tick() {
   railFill.style.height = (sceneS / (sections.length - 1)) * 100 + "%";
 
   const [drop, strength] = floorAt(sceneS);
-  fx.render(t, { floorY: camPos.y + drop, focus: camLook, strength });
+  if (sceneReady) fx.render(t, { floorY: camPos.y + drop, focus: camLook, strength });
   requestAnimationFrame(tick);
 }
 camPos.copy(v(STATIONS[0].pos));
 fx.wireShadows();
 window.__fx = fx;
-tick();
+tick(); // the page itself runs from the first moment
+requestAnimationFrame(() => setTimeout(finishLoading, 120));
+fx.prepare().then(() => { sceneReady = true; });
 
 addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight;
